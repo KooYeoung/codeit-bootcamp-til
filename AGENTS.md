@@ -14,9 +14,11 @@
 - `daily/`: 매일 작성하는 TIL
 - `weekly/`: 매주 작성하는 WIL
 - `learning/`: 주제별 상세 학습 정리
-- `assignments/`: 과제 정리
-- `algorithm/`: 알고리즘 문제 풀이 기록
-- `projects/`: 프로젝트 회고 및 진행 기록
+- `evidence/`: 질문, 근거, 재현, 결과, 한계 기록
+- `templates/`: Evidence 문서 작성 템플릿
+
+향후 별도 결정이 필요한 영역은 `assignments/`, 루트 `algorithm/`, `projects/`입니다.
+기존 알고리즘 학습 문서는 이동하지 않고 현재 위치인 `learning/algorithm/`을 유지합니다.
 
 ## TIL 작성 규칙
 
@@ -171,3 +173,97 @@ WIL은 아래 구조로 작성합니다.
 - `docs: 5월 6일 TIL 및 Java 파일 I/O/소켓 학습 정리 추가`
 - `docs: README 부트캠프 과정명 수정`
 - `docs: Git 학습 정리 코드블록 오류 수정`
+
+## Evidence 작성 규칙
+
+Evidence는 AI의 설명을 길게 정리한 문서가 아니라, 기술적 질문을 근거와 재현으로 검증한 기록입니다.
+
+Evidence를 작성하기 전에 관련 `daily/`와 `learning/` 문서를 먼저 조사합니다. 이미 정리된 개념 설명은 중복해서 길게 쓰지 않고, Evidence에는 질문과 결론 사이의 근거, 재현, 결과, 한계를 중심으로 작성합니다.
+
+### Evidence 경로 규칙
+
+기술 원리와 판단을 검증하는 Deep Dive는 다음 위치에 작성합니다.
+
+```text
+evidence/deep-dives/<category>/YYYY-MM-DD-<topic>.md
+```
+
+예시:
+
+```text
+evidence/deep-dives/spring/2026-07-25-transaction-self-invocation.md
+```
+
+성능, 동시성, 쿼리 등의 실험은 다음 위치에 작성합니다.
+
+```text
+evidence/experiments/<category>/YYYY-MM-DD-<topic>.md
+```
+
+예시:
+
+```text
+evidence/experiments/performance/2026-07-24-findex-jpa-saveall-vs-jdbc-batch.md
+```
+
+실제 프로젝트 적용 사례는 다음 위치에 작성합니다.
+
+```text
+evidence/case-studies/<project>/YYYY-MM-DD-<topic>.md
+```
+
+예시:
+
+```text
+evidence/case-studies/findex/2026-07-25-sync-job-transaction-boundary.md
+```
+
+### Evidence front matter
+
+Evidence 문서는 아래 필드를 사용합니다.
+
+필수 필드:
+
+- `id`
+- `title`
+- `date`
+- `type`
+- `category`
+- `status`
+- `maturity`
+- `tags`
+
+선택 필드:
+
+- `project`
+- `related_daily`
+- `related_learning`
+- `related_pr`
+
+허용 값:
+
+- `type`: `deep-dive`, `experiment`, `case-study`
+- `status`: `draft`, `completed`, `archived`
+- `maturity`: `E0`, `E1`, `E2`, `E3`, `E4`
+
+### Evidence 성숙도 기준
+
+- `E0`: 질문과 초기 가설만 존재하는 note입니다. 반드시 `status: draft`로 두고 대표 Evidence 목록에는 포함하지 않습니다.
+- `E1`: 공식 문서, 사양 또는 프레임워크 소스로 확인한 기록입니다.
+- `E2`: 최소 코드, 테스트 또는 쿼리로 직접 재현한 기록입니다.
+- `E3`: 실제 프로젝트에 적용하고 관련 코드, commit 또는 PR로 연결한 기록입니다.
+- `E4`: 동일 조건의 Before/After를 정량적으로 측정하고 결과 정합성을 확인한 기록입니다.
+
+E4는 수치가 있다는 이유만으로 사용할 수 없습니다. 측정 조건과 재현 근거가 함께 있어야 합니다.
+
+### Evidence 작성 시 주의할 점
+
+- 공식 문서나 프로젝트 코드를 확인하지 않은 내용을 사실로 단정하지 않습니다.
+- AI 답변만으로 maturity를 E1 이상으로 올리지 않습니다.
+- 실행하지 않은 명령을 실행했다고 기록하지 않습니다.
+- 성능 수치는 원본 로그나 결과 파일 없이 생성하지 않습니다.
+- 프로젝트 적용을 기록할 때 실제 파일, commit 또는 PR을 연결합니다.
+- 확인하지 못한 내용은 `미검증` 또는 `사용자 제공 결과`로 명시합니다.
+- 기존 문서를 대량으로 이동하거나 일괄 포맷하지 않습니다.
+- 관련성이 명확한 문서에만 상대 링크를 추가합니다.
+- 같은 설명을 `daily`, `learning`, `evidence`에 중복해서 길게 작성하지 않습니다.
