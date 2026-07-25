@@ -107,6 +107,10 @@ daily → learning → evidence → project/result
 - `evidence`: 질문과 결론 사이의 근거, 재현, 결과, 한계 기록
 - 프로젝트 또는 PR: 실제 적용과 결과
 
+## 🧪 Evidence 문서
+
+- [EVD-001: IDENTITY 기반 JPA saveAll과 JDBC Batch의 50,000건 저장 성능 비교](evidence/experiments/performance/2026-07-24-findex-jpa-saveall-vs-jdbc-batch.md)
+
 ## ✅ 목표
 
 - 매일 꾸준히 학습 기록 남기기
